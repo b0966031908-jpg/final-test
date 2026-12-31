@@ -53,3 +53,9 @@ def test_reply_without_rewrite_mark():
     result = service.rewrite(TEXT, "正式", ask)
     assert result["ok"] is False
     assert result["message"] == "AI 回覆格式不正確，請再試一次。"
+    
+
+def test_text_too_short():
+    result = service.rewrite("字" * 49, "正式", ai_client.make_fake_ask())
+    assert result["ok"] is False
+    assert result["message"] == "內容太短，請至少寫 50 字。"
