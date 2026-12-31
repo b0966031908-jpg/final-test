@@ -17,6 +17,7 @@ def build_demo(ask_fn):
         return result["message"], result["rewritten"], suggestions
 
     with gr.Blocks(title="AI 自傳修飾小幫手") as demo:
+        gr.Markdown("使用說明：貼上自傳或申請動機，選擇語氣，再按「開始改寫」。")
         gr.Markdown("# AI 自傳修飾小幫手")
         text_box = gr.Textbox(label="原文", lines=10, placeholder="請貼上自傳或申請動機")
         tone_box = gr.Dropdown(label="語氣", choices=TONES, value=None)
