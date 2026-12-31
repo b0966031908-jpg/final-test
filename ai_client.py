@@ -65,3 +65,5 @@ def make_fake_ask(reply=None, error=None):
         )
 
     return fake_ask
+
+fake_ai = make_fake_ask()
