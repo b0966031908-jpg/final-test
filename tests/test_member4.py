@@ -53,3 +53,4 @@ def test_reply_without_rewrite_mark():
     result = service.rewrite(TEXT, "正式", ask)
     assert result["ok"] is False
     assert result["message"] == "AI 回覆格式不正確，請再試一次。"
+    
